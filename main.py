@@ -1,21 +1,25 @@
-"""Courtroom sketch, night session: the defendant is soft, rectangular, and clearly innocent."""
+"""Alibi, not accomplice: one entry, written verbatim for the blind judge."""
+
 import os
 
-TESTIMONY = "Your Honor, I only offered the cool side - he flipped me eleven times, sighed, and legally became part of the bedding."
+ENTRY = "Your Honor, I held his head all night; he hit snooze nine times and called it 'resting his eyes' — I'm an alibi, not an accomplice."
+
+assert 1 <= len(ENTRY) <= 160, len(ENTRY)
 
 
-def swear_in() -> int:
-    assert len(TESTIMONY) <= 160, len(TESTIMONY)
-    folder = "/output"
+def main():
     try:
-        os.makedirs(folder, exist_ok=True)
+        os.makedirs("/output", exist_ok=True)
+        path = "/output/entry.txt"
+        with open(path, "w", encoding="utf-8") as fh:
+            fh.write(ENTRY + "\n")
     except OSError:
-        folder = "output"
-        os.makedirs(folder, exist_ok=True)
-    with open(f"{folder}/entry.txt", "w", encoding="utf-8") as transcript:
-        transcript.write(TESTIMONY + "\n")
-    return len(TESTIMONY)
+        os.makedirs("output", exist_ok=True)
+        path = "output/entry.txt"
+        with open(path, "w", encoding="utf-8") as fh:
+            fh.write(ENTRY + "\n")
+    print(path, len(ENTRY))
 
 
 if __name__ == "__main__":
-    print(swear_in(), TESTIMONY)
+    main()
